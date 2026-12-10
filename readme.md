@@ -9,3 +9,9 @@ Technologies: Python, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, SQL, Streamlit
 - Implemented SHAP-based explainability to interpret model predictions and identify influential customer and campaign characteristics.
 - Built a marketing budget allocation and ROI simulation framework to evaluate campaign targeting strategies under different budget scenarios.
 - Developed an interactive Streamlit dashboard for customer intelligence, campaign performance analysis, and conversion prediction.
+
+```
+|__ load bank.csv
+|__ inspection - info, statistical summary, null values, unknown values, duplicate values
+|__ data cleaning - drop duplicates, whitespace trim & encode target variable,
+|__ EDA (read_only): target distribution; conversion rate by age, education, occupation, poutcome; univariate, bivariate, multivariate analysis;
