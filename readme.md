@@ -1,3 +1,4 @@
+
 **Marketing Campaign Intelligence - ROI Optimization**
 
 Technologies: Python, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, SQL, Streamlit.
@@ -23,4 +24,5 @@ Technologies: Python, Pandas, NumPy, Scikit-learn, XGBoost, SHAP, SQL, Streamlit
 <p align ="center">
   <img width="300 " height="200" alt="univariate categorical" src="https://github.com/user-attachments/assets/d9557589-6377-4b74-9f4b-f7ae230c3db6" />
   <img width="300" height="200" alt="univariate numerical" src="https://github.com/user-attachments/assets/3644b2a9-89a0-4bb6-b4bb-5cfb8184b034" />
+  <img width="300" height="200" alt="bivariate analysis" src="https://github.com/user-attachments/assets/474b30d4-d4f3-4c3c-adee-dc640b5a13ef" />
 </p>
