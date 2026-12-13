@@ -339,33 +339,20 @@ The repository currently exposes the following files:
 ```text
 Marketing_Campaign_Intelligence-ROI-Optimization/
 │
-├── Marketing_Campaign_intelligence.ipynb
-├── readme.md
-├── LICENSE
-└── .gitignore
-```
-
-The dataset is loaded from a local `bank.csv` file in the notebook, but that file is not listed in the repository root. Obtain the dataset separately and place it where the notebook expects it, or update the notebook's data path.
-
-For a more maintainable, reproducible project, consider evolving the structure to:
-
-```text
-Marketing_Campaign_Intelligence-ROI-Optimization/
-│
-├── app/
-│   └── streamlit_app.py
+├── streamlit.app/
+│   └── app(1).py
 ├── data/
 │   ├── raw/
-│   └── processed/
+│   
 ├── models/
 ├── notebooks/
 │   └── Marketing_Campaign_intelligence.ipynb
 ├── src/
-│   ├── data.py
-│   ├── features.py
-│   ├── train.py
-│   ├── evaluate.py
-│   └── explain.py
+│   ├── eda.py
+│   ├── hypothesis.py
+│   ├── model_pipeline.py
+│   ├── evaluation.py
+│   └── marketing_optimization.py
 ├── reports/
 │   └── figures/
 ├── tests/
