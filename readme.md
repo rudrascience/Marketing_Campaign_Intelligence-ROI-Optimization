@@ -4,8 +4,6 @@ An end-to-end machine learning project for understanding bank marketing campaign
 
 The project combines exploratory data analysis, leakage-aware preprocessing, classification, model evaluation, explainability, customer prioritization, and budget/ROI scenario analysis. The primary analytical artifact currently present in the repository is a Jupyter notebook.
 
-> **Repository note:** This README documents the repository and notebook as they currently exist. The repository listing contains `Marketing_Campaign_intelligence.ipynb`, `LICENSE`, and `.gitignore`. The repository overview describes a Streamlit dashboard and an ROI simulation framework, but a standalone Streamlit application, model artifacts, and a dependency lockfile are not currently visible in the repository root. Those components should be added before treating the project as a deployable application.
-
 ---
 
 ## Table of Contents
