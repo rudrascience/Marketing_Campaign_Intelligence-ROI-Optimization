@@ -1,7 +1,15 @@
+import sys
+import os
+from pathlib import Path
+
+# Ensure the current directory and absolute directory paths are added to the python search path
+current_dir = os.path.dirname(os.path.abspath(__file__))
+if current_dir not in sys.path:
+    sys.path.insert(0, current_dir)
+
 import streamlit as st
 import pandas as pd
 import numpy as np
-from pathlib import Path
 
 # Graceful import of Plotly
 try:
@@ -10,7 +18,7 @@ try:
 except ImportError:
     PLOTLY_AVAILABLE = False
 
-# Import our custom package modules
+# Import our custom package modules safely after path resolution
 from src.eda import clean_data, load_data
 from src.model_pipeline import engineer_features, build_and_train_calibrated_model
 from src.marketing_optimization import generate_priority_segments, find_optimal_threshold, calculate_roi
@@ -77,7 +85,7 @@ try:
         with col_left:
             st.subheader("🏦 Average Balance by Job Title")
             job_balances = filtered_df.groupby("job")["balance"].mean().reset_index().sort_values(by="balance", ascending=False)
-            
+
             if PLOTLY_AVAILABLE:
                 fig_bal = px.bar(job_balances, x="job", y="balance", template="plotly_dark", color="balance")
                 st.plotly_chart(fig_bal, use_container_width=True)
@@ -89,7 +97,7 @@ try:
             st.subheader("🎓 Subscription Breakdown by Education")
             edu_conversions = filtered_df.groupby("education")["y"].mean().reset_index()
             edu_conversions["y"] *= 100
-            
+
             if PLOTLY_AVAILABLE:
                 fig_edu = px.bar(edu_conversions, x="education", y="y", template="plotly_dark", labels={"y": "Conversion Rate (%)"})
                 st.plotly_chart(fig_edu, use_container_width=True)
