@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/Project-Research%20%26%20Development-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-[![Dataset](https://img.shields.io/badge/Dataset-Link-purple)](https://archive.ics.uci.edu/dataset/222/bank+marketing)
+
 
 ## 1. Project Overview
 
@@ -90,7 +90,7 @@ The project uses the Bank Marketing dataset, which contains information about cu
 
 The target variable represents whether a customer subscribed to the bank's term-deposit product.
 
-**Dataset file:** `bank.csv`
+[![Dataset](https://img.shields.io/badge/Dataset-Link-purple)](https://archive.ics.uci.edu/dataset/222/bank+marketing)
 
 ### Target Variable
 
@@ -124,7 +124,7 @@ The target variable represents whether a customer subscribed to the bank's term-
 | euribor3m | Euribor three-month rate |
 | nr.employed | Number of employees indicator |
 
-**Important:** Dataset variants differ in their record counts and available columns. The project evaluates 6,179 test customers in its recorded ROI notebook output. This is the test population, not the total original dataset size.
+**Important:**  This is the test population, not the total original dataset size.
 
 ---
 
@@ -139,6 +139,7 @@ The project is organized into five sequential Jupyter notebooks.
 | 03 | Feature Engineering | Feature transformation, creation, and preprocessing |
 | 04 | Model Training & Hyperparameter Tuning | Model comparison, training, optimization, and evaluation |
 | 05 | ROI & Campaign Economics | Customer prioritization, expected revenue, profit, and budget optimization |
+| 06 | Streamlit app | Creating a visualization |
 
 ### End-to-End Architecture
 
@@ -289,7 +290,7 @@ The modeling workflow also incorporates numerical and categorical preprocessing.
 - Feature transformation.
 - Training/inference preprocessing consistency.
 
-**Prediction-time consideration:** The `duration` feature is known only after a marketing interaction. It must be excluded when the business objective is to score customers before making contact.
+**Prediction-time consideration:** The `duration` feature is known only after a marketing interaction. It had been excluded when the business objective was to score customers before making contact.
 
 ---
 
@@ -313,7 +314,7 @@ The ROI notebook's recorded model metadata identifies **Tuned LightGBM** as the 
 
 **Tuned LightGBM Classifier**
 
-LightGBM is a gradient-boosting framework designed for efficient training on structured/tabular datasets.
+LightGBM is a gradient-boosting framework designed for efficient training on structured datasets.
 
 It supports nonlinear relationships and complex interactions between customer and campaign characteristics.
 
@@ -330,7 +331,6 @@ The recorded model metadata identifies:
 | Decision threshold | 0.6432159573246183 |
 | Random state used in ROI notebook | 42 |
 
-The complete optimized LightGBM hyperparameter configuration should be taken from the model-training notebook or saved experiment metadata rather than inferred from the downstream prediction notebook.
 
 ---
 
@@ -704,6 +704,7 @@ Execute the notebooks in the following order:
 03_Feature_Engineering.ipynb
 04_Model_Training_Hyperparameter_tuning.ipynb
 05_ROI_Campaign_Economics.ipynb
+06_Streamlit_app.ipynb
 ```
 
 The fifth notebook depends on trained model artifacts and processed customer datasets generated or saved by the preceding modeling workflow.
