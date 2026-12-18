@@ -1,531 +1,862 @@
-# Marketing Campaign Intelligence & ROI Optimization
+# 📊 Marketing Campaign Intelligence & ROI Optimization
 
-An end-to-end machine learning project for understanding bank marketing campaigns, estimating customer subscription propensity, and supporting more efficient campaign targeting.
+### An End-to-End Machine Learning Framework for Customer Conversion Prediction, Marketing Intelligence, and Budget Optimization
 
-The project combines exploratory data analysis, leakage-aware preprocessing, classification, model evaluation, explainability, customer prioritization, and budget/ROI scenario analysis. The primary analytical artifact currently present in the repository is a Jupyter notebook.
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-LightGBM-green)
+![Analytics](https://img.shields.io/badge/Analytics-Marketing%20Intelligence-orange)
+![Status](https://img.shields.io/badge/Project-Research%20%26%20Development-yellow)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
-![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)
-![XGBoost](https://img.shields.io/badge/XGBoost-EC6B23?style=for-the-badge)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
+## 1. Project Overview
+
+Marketing Campaign Intelligence & ROI Optimization is an end-to-end data science project designed to help financial institutions improve their direct marketing effectiveness through predictive analytics, customer intelligence, and financial optimization.
+
+The project uses customer demographics, financial information, previous campaign interactions, and economic indicators to predict the probability of customers subscribing to a bank term-deposit product.
+
+The predicted probabilities are subsequently used to prioritize customers, estimate expected conversions, simulate marketing budgets, and evaluate campaign economics.
+
+The project integrates:
+
+- Exploratory Data Analysis (EDA)
+- Data Cleaning and Validation
+- Statistical Hypothesis Testing
+- Feature Engineering
+- Machine Learning
+- Hyperparameter Optimization
+- Model Evaluation
+- SHAP Explainability
+- Customer Propensity Modeling
+- Marketing Campaign Economics
+- ROI Optimization
+- Budget Scenario Simulation
+
+**Primary objective:** Transform historical marketing campaign data into actionable customer intelligence and financially informed marketing decisions.
 
 ---
 
-## Table of Contents
+## 2. Business Problem
 
-- [Business Context](#business-context)
-- [Project Objectives](#project-objectives)
-- [Solution Overview](#solution-overview)
-- [Dataset](#dataset)
-- [Feature Reference](#feature-reference)
-- [Methodology](#methodology)
-- [Modeling and Evaluation](#modeling-and-evaluation)
-- [Explainability](#explainability)
-- [Campaign Prioritization and ROI](#campaign-prioritization-and-roi)
-- [Technology Stack](#technology-stack)
-- [Repository Structure](#repository-structure)
-- [Getting Started](#getting-started)
-- [Running the Notebook](#running-the-notebook)
-- [Expected Outputs](#expected-outputs)
-- [Important Modeling Considerations](#important-modeling-considerations)
-- [Limitations and Future Improvements](#limitations-and-future-improvements)
-- [Reproducibility](#reproducibility)
-- [License](#license)
+Traditional marketing campaigns frequently allocate similar resources to customers with significantly different subscription probabilities.
 
-## Business Context
+This creates several challenges:
 
-Marketing teams often operate with finite budgets, limited sales capacity, and large customer lists. Contacting every customer with the same campaign strategy can waste resources and reduce campaign efficiency.
+1. Marketing teams spend resources contacting customers who are unlikely to subscribe.
+2. High-potential customers may not receive sufficient attention.
+3. Repeated campaign interactions can increase operational costs.
+4. Limited marketing budgets make universal customer targeting inefficient.
+5. Marketing managers lack a consistent framework for estimating expected campaign profitability.
 
-This project frames campaign targeting as a **binary classification and decision-support problem**:
+### Business Question
 
-- Estimate the probability that a customer will subscribe to the bank's term-deposit product.
-- Rank customers by predicted conversion propensity.
-- Help campaign teams focus outreach on higher-propensity segments.
-- Evaluate targeting and budget scenarios using explicit business assumptions.
+How can a financial institution identify customers with a higher probability of subscribing to a term deposit and allocate its marketing budget more efficiently?
 
-The central business question is:
+### Proposed Solution
 
-**Given a limited campaign budget, which customers should be prioritized to improve expected campaign outcomes and marketing efficiency?**
+Develop a machine learning-based customer intelligence system that:
 
-A propensity model can support this decision, but it does not by itself prove that a campaign causes incremental conversions. That distinction is important when interpreting ROI.
+1. Predicts individual customer subscription probabilities.
+2. Identifies high-propensity customer segments.
+3. Prioritizes customers based on predicted conversion probability.
+4. Estimates expected campaign conversions.
+5. Evaluates different marketing budget scenarios.
+6. Calculates expected revenue, profit, and ROI.
+7. Provides explainable insights into customer conversion behavior.
 
-## Project Objectives
+---
 
-1. Inspect and understand customer and campaign data.
-2. Assess data quality, missing values, unknown categories, duplicates, and target distribution.
-3. Explore conversion patterns across customer attributes and campaign history.
-4. Build a preprocessing and classification workflow.
-5. Compare Logistic Regression, Random Forest, and XGBoost.
-6. Evaluate models with metrics appropriate for an imbalanced conversion problem.
-7. Generate customer-level conversion propensity scores.
-8. Explain model behavior using SHAP.
-9. Use propensity scores as an input to campaign targeting and budget scenario analysis.
+## 3. Project Objectives
 
-## Solution Overview
-
-The analytical workflow is organized into the following stages:
-
-```text
-Raw bank marketing data
-          |
-          v
-Data loading and validation
-          |
-          v
-Data cleaning and exploratory analysis
-          |
-          v
-Feature preparation and preprocessing
-          |
-          v
-Train / validation strategy
-          |
-          v
-Logistic Regression | Random Forest | XGBoost
-          |
-          v
-Model evaluation and selection
-          |
-          v
-Customer conversion propensity scores
-          |
-          +----------------------+
-          |                      |
-          v                      v
-SHAP explainability       Campaign targeting
-                                 |
-                                 v
-                       Budget / ROI scenarios
-```
-
-The notebook is the source of truth for the implemented analytical steps. The diagram describes the project workflow and should not be interpreted as proof that every stage is already exposed through a production interface.
-
-## Dataset
-
-The notebook loads a CSV file named `bank.csv`:
-
-```python
-data = pd.read_csv("bank.csv")
-df = data.copy()
-```
-
-The sample records shown in the notebook contain customer demographics, financial indicators, contact information, previous campaign outcomes, and a binary target named `y`.
-
-The repository overview describes the project as using **41K+ customer campaign records**. Confirm the exact row count and dataset variant in your local copy before reporting a final record count: the sample schema in the notebook resembles the classic Bank Marketing dataset, and multiple versions of that dataset exist with different numbers of rows and columns.
-
-### Data source
-
-The dataset is commonly associated with the UCI Bank Marketing dataset. If this project uses a Kaggle-hosted copy or a modified extract, cite the exact source and version here before publication.
-
-- UCI Machine Learning Repository: [Bank Marketing](https://archive.ics.uci.edu/dataset/222/bank+marketing)
-
-### Target variable
-
-| Column | Meaning |
+| Objective | Description |
 |---|---|
-| `y` | Whether the customer subscribed to the term-deposit product (`yes` / `no`). |
+| Customer Intelligence | Understand customer characteristics and behavior |
+| Data Quality | Identify missing values, unknown categories, and inconsistencies |
+| Statistical Analysis | Investigate relationships between customer characteristics and subscriptions |
+| Feature Engineering | Develop meaningful predictive features |
+| Predictive Modeling | Compare machine learning classification approaches |
+| Model Optimization | Identify an effective predictive model |
+| Model Explainability | Understand important subscription drivers using SHAP |
+| Customer Prioritization | Rank customers by subscription propensity |
+| Budget Optimization | Simulate different campaign expenditure scenarios |
+| ROI Analysis | Estimate campaign profitability and financial efficiency |
 
-For binary classification, `y` is typically encoded as:
+---
 
-- `1` — subscription (`yes`)
-- `0` — no subscription (`no`)
+## 4. Dataset Description
 
-Check the notebook's target-encoding cell before assuming a particular encoding in downstream code.
+The project uses the Bank Marketing dataset, which contains information about customers contacted during direct marketing campaigns conducted by a banking institution.
 
-### Feature reference
+The target variable represents whether a customer subscribed to the bank's term-deposit product.
 
-The sample data shown in the notebook includes the following fields:
+**Dataset file:** `bank.csv`
+
+### Target Variable
+
+| Variable | Description | Encoding |
+|---|---|---|
+| `y` | Customer subscription outcome | 1 = Yes, 0 = No |
+
+### Feature Description
 
 | Feature | Description |
 |---|---|
-| `age` | Customer age. |
-| `job` | Customer occupation category. |
-| `marital` | Marital status. |
-| `education` | Education category. |
-| `default` | Whether the customer has credit in default. |
-| `balance` | Average yearly account balance, as represented in the source data. |
-| `housing` | Whether the customer has a housing loan. |
-| `loan` | Whether the customer has a personal loan. |
-| `contact` | Contact communication type. |
-| `day` | Day of the month of the last contact. |
-| `month` | Month of the last contact. |
-| `duration` | Duration of the last contact, generally measured in seconds. |
-| `campaign` | Number of contacts performed during the current campaign for this customer. |
-| `pdays` | Days since the customer was last contacted in a previous campaign; source-specific sentinel values may indicate no prior contact. |
-| `previous` | Number of contacts performed before the current campaign. |
-| `poutcome` | Outcome of the previous marketing campaign. |
-| `y` | Target: whether the customer subscribed. |
+| age | Customer age |
+| job | Customer occupation |
+| marital | Marital status |
+| education | Education qualification |
+| default | Credit default status |
+| balance | Average yearly account balance |
+| housing | Housing loan status |
+| loan | Personal loan status |
+| contact | Contact communication type |
+| day | Day of the month of the last contact |
+| month | Month of the last contact |
+| duration | Duration of the last contact in seconds |
+| campaign | Number of contacts during the current campaign |
+| pdays | Days since previous campaign contact |
+| previous | Number of previous campaign contacts |
+| poutcome | Outcome of the previous marketing campaign |
+| emp.var.rate | Employment variation rate |
+| cons.price.idx | Consumer price index |
+| cons.conf.idx | Consumer confidence index |
+| euribor3m | Euribor three-month rate |
+| nr.employed | Number of employees indicator |
 
-**Important:** `duration` is only known after a call has taken place. It must not be used in a model intended to score customers *before* making the call. Including it in a pre-contact targeting model would introduce information leakage and make offline performance misleading.
+**Important:** Dataset variants differ in their record counts and available columns. The project evaluates 6,179 test customers in its recorded ROI notebook output. This is the test population, not the total original dataset size.
 
-## Methodology
+---
 
-### 1. Data loading and inspection
+## 5. Project Workflow
 
-The notebook begins by loading `bank.csv` into a pandas DataFrame and creating a working copy. The analysis includes inspection of:
+The project is organized into five sequential Jupyter notebooks.
 
-- Dataset dimensions and column data types.
-- Descriptive statistics.
-- Null and unknown values.
-- Duplicate records.
-- Target-class distribution.
-
-### 2. Data cleaning
-
-The documented cleaning workflow includes:
-
-- Removing duplicate records.
-- Trimming whitespace from values where applicable.
-- Encoding the binary target variable.
-- Reviewing null and unknown values.
-
-Unknown values should be treated deliberately. In many campaign datasets, `unknown` is a meaningful category indicating that information was not captured; it should not automatically be interpreted as a missing value or replaced without analysis.
-
-### 3. Exploratory data analysis
-
-The notebook overview documents read-only EDA covering:
-
-- Target distribution.
-- Conversion rate by age.
-- Conversion rate by education.
-- Conversion rate by occupation.
-- Conversion rate by previous campaign outcome.
-- Univariate, bivariate, and multivariate analysis.
-
-EDA is used to understand the population, identify potential data-quality issues, and develop hypotheses about customer and campaign characteristics associated with subscription.
-
-### 4. Preprocessing
-
-The notebook imports scikit-learn components including:
-
-- `ColumnTransformer`
-- `Pipeline`
-- `SimpleImputer`
-- `OneHotEncoder`
-- `StandardScaler`
-
-These components support separate treatment of numerical and categorical fields and help keep preprocessing consistent between training and inference.
-
-For a robust implementation, fit all preprocessing transformations on the training partition only, then apply the fitted transformations to validation and test data. This prevents information from held-out data from influencing the training process.
-
-### 5. Model development
-
-The project overview identifies three candidate classifiers:
-
-- Logistic Regression
-- Random Forest
-- XGBoost
-
-These models provide a useful comparison between a relatively interpretable linear baseline and more flexible tree-based approaches.
-
-## Modeling and Evaluation
-
-### Candidate models
-
-| Model | Role in the comparison | General characteristics |
+| Notebook | Name | Main Activities |
 |---|---|---|
-| Logistic Regression | Baseline classifier | Fast, interpretable, and useful for establishing a benchmark. |
-| Random Forest | Non-linear ensemble | Captures non-linear relationships and feature interactions. |
-| XGBoost | Gradient-boosted trees | Can model complex patterns and often performs strongly on tabular data. |
+| 01 | EDA | Data inspection, cleaning, visualization, and customer behavior analysis |
+| 02 | Hypothesis Testing | Statistical significance testing and campaign behavior analysis |
+| 03 | Feature Engineering | Feature transformation, creation, and preprocessing |
+| 04 | Model Training & Hyperparameter Tuning | Model comparison, training, optimization, and evaluation |
+| 05 | ROI & Campaign Economics | Customer prioritization, expected revenue, profit, and budget optimization |
 
-The final model should be selected using validation results and business requirements rather than assuming that the most complex model is automatically best.
-
-### Evaluation metrics
-
-The project overview identifies the following metrics:
-
-| Metric | What it measures | Why it matters |
-|---|---|---|
-| ROC-AUC | Ranking quality across classification thresholds | Measures the model's ability to distinguish positive and negative cases. |
-| PR-AUC / Average Precision | Precision-recall trade-off | Particularly informative when positive conversions are relatively rare. |
-| Precision | Share of predicted positives that are actual positives | Helps control wasted outreach among selected customers. |
-| Recall | Share of actual positives identified | Measures how many potential converters the campaign can reach. |
-| F1-score | Harmonic mean of precision and recall | Balances precision and recall at a chosen threshold. |
-| Confusion matrix | Counts of true/false positives and negatives | Makes the types of classification errors tangible. |
-| Brier score | Mean squared error of predicted probabilities | Assesses probability quality; lower is better. |
-| Calibration curve | Agreement between predicted and observed event rates | Important when probabilities are used for business planning. |
-
-### Threshold selection
-
-A default threshold of 0.50 is not necessarily optimal for campaign targeting. The operating threshold should reflect:
-
-- Cost per contact.
-- Expected value or margin from a successful conversion.
-- Contact capacity.
-- The relative cost of false positives and false negatives.
-- The number of customers the campaign can realistically reach.
-
-For budget-constrained campaigns, ranking customers by predicted probability and selecting the top segment may be more useful than applying a universal threshold.
-
-### Validation strategy
-
-The repository overview describes chronological model validation and leakage-aware preprocessing. Preserve this design when reproducing or extending the analysis.
-
-For genuinely time-ordered campaign data, train on earlier observations and validate on later observations. A random split can overstate future performance when campaign behavior, customer mix, or market conditions change over time.
-
-If a timestamp or reliable campaign-period field is not available, document the limitation and avoid describing a random split as a chronological validation.
-
-## Explainability
-
-The project overview identifies SHAP as the model-explainability approach.
-
-SHAP (SHapley Additive exPlanations) can help explain:
-
-- Which features have the largest overall influence on model predictions.
-- Whether a feature tends to push predictions higher or lower.
-- Why a particular customer received a high or low propensity score.
-- Whether model behavior is consistent with reasonable business expectations.
-
-Explainability should be used as a diagnostic and communication aid, not as evidence of causality. Feature importance does not show that changing a feature will cause a customer to convert.
-
-For customer-level explanations, avoid exposing sensitive personal information unnecessarily and ensure that explanations are appropriate for the intended users.
-
-## Campaign Prioritization and ROI
-
-The project overview describes a framework for customer propensity scoring and budget/ROI scenario analysis.
-
-### Propensity-based prioritization
-
-A typical targeting workflow is:
-
-1. Score eligible customers with the selected model.
-2. Sort customers by predicted conversion probability.
-3. Apply campaign eligibility and contact-frequency rules.
-4. Select customers within the available outreach capacity or budget.
-5. Compare expected outcomes across targeting scenarios.
-
-A propensity score is an estimate of the likelihood of conversion under the patterns represented in the training data. It is **not** an estimate of the incremental effect of contacting that customer.
-
-### ROI framework
-
-A transparent ROI simulation should explicitly define its assumptions. For example:
-
-- `N` — number of customers contacted.
-- `C` — cost per contact.
-- `p` — estimated conversion probability for the selected population.
-- `V` — expected contribution or value per conversion.
-
-A simple expected-value illustration is:
+### End-to-End Architecture
 
 ```text
-Campaign Cost       = N × C
-Expected Conversions = N × p
-Expected Value       = Expected Conversions × V
-Net Return           = Expected Value - Campaign Cost
-ROI                  = Net Return / Campaign Cost
+              RAW BANK MARKETING DATA
+                        |
+                        v
+                DATA EXPLORATION
+                        |
+                        v
+                DATA CLEANING
+                        |
+                        v
+              HYPOTHESIS TESTING
+                        |
+                        v
+              FEATURE ENGINEERING
+                        |
+                        v
+             DATA PREPROCESSING
+                        |
+                        v
+              MODEL DEVELOPMENT
+                        |
+             +----------+----------+
+             |          |          |
+             v          v          v
+          Logistic   Random     Gradient
+         Regression  Forest     Boosting
+             |          |          |
+             +----------+----------+
+                        |
+                        v
+               MODEL OPTIMIZATION
+                        |
+                        v
+              MODEL EVALUATION
+                        |
+                        v
+              SHAP EXPLAINABILITY
+                        |
+                        v
+             CUSTOMER PROPENSITY
+                    SCORING
+                        |
+                        v
+             CUSTOMER PRIORITIZATION
+                        |
+                        v
+              ROI OPTIMIZATION
+                        |
+                        v
+              BUDGET SIMULATION
+                        |
+                        v
+             BUSINESS RECOMMENDATIONS
 ```
 
-This is a simplified scenario model, not a causal ROI estimate. It assumes that the predicted conversion probability is appropriate for the selected customers and that the value and cost assumptions are valid.
+---
 
-For decision-grade measurement, use randomized holdout groups or controlled experiments to estimate **incremental conversions** attributable to the campaign. Consider uplift modeling or treatment-effect estimation when the objective is to identify customers whose behavior is changed by marketing contact, rather than customers who are simply likely to convert.
+## 6. Exploratory Data Analysis
 
-## Technology Stack
+The EDA notebook investigates customer demographics, financial characteristics, campaign interactions, and subscription behavior.
 
-The repository overview and notebook imports identify the following tools:
+### Analysis Areas
 
-| Technology | Purpose |
+- Dataset dimensions and structure.
+- Data types and descriptive statistics.
+- Missing-value analysis.
+- Unknown-value analysis.
+- Duplicate-record analysis.
+- Target-class distribution.
+- Customer age distribution.
+- Job and education analysis.
+- Marital status distribution.
+- Financial characteristics.
+- Campaign contact frequency.
+- Previous campaign outcomes.
+- Subscription patterns across customer segments.
+
+### Business Questions
+
+1. Which customer groups demonstrate higher subscription rates?
+2. Does previous campaign success influence future subscription behavior?
+3. How does customer occupation relate to subscription probability?
+4. How do financial and demographic characteristics differ between subscribers and non-subscribers?
+5. How does campaign contact frequency relate to customer behavior?
+
+---
+
+## 7. Statistical Hypothesis Testing
+
+The statistical analysis investigates relationships between campaign characteristics and customer subscription outcomes.
+
+The documented hypothesis tests include:
+
+| Business Hypothesis | Statistical Test |
 |---|---|
-| Python | Core programming language. |
-| pandas | Data loading, manipulation, and analysis. |
-| NumPy | Numerical operations. |
-| Matplotlib | Data visualization. |
-| Seaborn | Statistical visualization. |
-| scikit-learn | Preprocessing, pipelines, classification, and evaluation. |
-| XGBoost | Gradient-boosted tree classifier. |
-| SHAP | Model explainability. |
-| Plotly | Interactive visualization dependency listed in notebook setup. |
-| Streamlit | Dashboard technology identified in the repository overview; a standalone app file is not currently visible in the repository listing. |
-| joblib | Model serialization dependency listed in notebook setup. |
+| Campaign contact frequency differs between subscription groups | Mann-Whitney U |
+| Financial balance differs between subscription groups | Mann-Whitney U |
+| Previous campaign outcome is associated with subscription | Chi-square |
+| Housing loan status is associated with subscription | Chi-square |
 
-## Repository Structure
+### Multiple Testing Correction
 
-The repository currently exposes the following files:
+The project applies Holm-Bonferroni correction to account for multiple hypothesis testing.
+
+This reduces the risk of incorrectly identifying statistically significant findings when multiple hypotheses are evaluated.
+
+### Statistical Interpretation
+
+The analysis considers:
+
+- Statistical significance.
+- P-values.
+- Group comparisons.
+- Differences in customer behavior.
+- Marketing implications.
+
+Statistical association should not be interpreted as proof of causation.
+
+---
+
+## 8. Feature Engineering
+
+Feature engineering transforms raw customer and campaign variables into features that better represent customer behavior.
+
+Examples of engineered features include:
+
+| Feature | Business Interpretation |
+|---|---|
+| previously_contacted | Indicates whether the customer was contacted previously |
+| days_since_previous_contact | Measures the time since previous contact |
+| previous_campaign_success | Indicates a successful previous campaign outcome |
+| has_previous_campaign | Identifies customers with previous campaign history |
+| campaign_log1p | Log-transformed campaign contact frequency |
+| previous_log1p | Log-transformed previous contact count |
+| age_group | Customer age segmentation |
+| campaign_intensity | Categorizes campaign contact intensity |
+
+The modeling workflow also incorporates numerical and categorical preprocessing.
+
+### Preprocessing Techniques
+
+- Missing-value imputation.
+- Categorical encoding.
+- Numerical scaling where applicable.
+- Feature transformation.
+- Training/inference preprocessing consistency.
+
+**Prediction-time consideration:** The `duration` feature is known only after a marketing interaction. It must be excluded when the business objective is to score customers before making contact.
+
+---
+
+## 9. Machine Learning Modeling
+
+The modeling workflow evaluates classification approaches for predicting customer subscription.
+
+### Candidate Models
+
+| Model | Purpose |
+|---|---|
+| Logistic Regression | Interpretable baseline |
+| Random Forest | Nonlinear ensemble learning |
+| XGBoost | Gradient boosting |
+| LightGBM | Efficient gradient boosting |
+| CatBoost | Categorical-feature-oriented boosting |
+
+The ROI notebook's recorded model metadata identifies **Tuned LightGBM** as the selected model.
+
+### Selected Model
+
+**Tuned LightGBM Classifier**
+
+LightGBM is a gradient-boosting framework designed for efficient training on structured/tabular datasets.
+
+It supports nonlinear relationships and complex interactions between customer and campaign characteristics.
+
+### Recorded Model Configuration
+
+The downstream ROI notebook loads the trained model through a serialized Joblib artifact.
+
+The recorded model metadata identifies:
+
+| Parameter | Value |
+|---|---|
+| Selected model | Tuned LightGBM |
+| Model type | `lightgbm.sklearn.LGBMClassifier` |
+| Decision threshold | 0.6432159573246183 |
+| Random state used in ROI notebook | 42 |
+
+The complete optimized LightGBM hyperparameter configuration should be taken from the model-training notebook or saved experiment metadata rather than inferred from the downstream prediction notebook.
+
+---
+
+## 10. Model Evaluation
+
+The project considers multiple metrics to evaluate classification performance and probability quality.
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Overall classification correctness |
+| Precision | Reliability of positive predictions |
+| Recall | Ability to identify actual subscribers |
+| F1-score | Balance between precision and recall |
+| ROC-AUC | Overall classification discrimination |
+| PR-AUC | Precision-recall performance |
+| Confusion Matrix | Classification error analysis |
+| Brier Score | Probability prediction quality |
+| Calibration Curve | Agreement between predicted and observed probabilities |
+
+Accuracy alone is insufficient for evaluating an imbalanced marketing conversion problem.
+
+Probability calibration is particularly important because the ROI optimization framework uses predicted conversion probabilities.
+
+**Note:** Exact ROC-AUC, PR-AUC, precision, recall, F1-score, and Brier-score values are not reproduced here because they should be extracted from the final model evaluation notebook outputs.
+
+---
+
+## 11. Model Explainability Using SHAP
+
+The project incorporates SHAP (SHapley Additive exPlanations) to improve model interpretability.
+
+SHAP provides a framework for understanding how individual features contribute to model predictions.
+
+### Explainability Objectives
+
+- Identify influential customer characteristics.
+- Understand positive and negative prediction contributions.
+- Investigate the behavior of high-propensity customers.
+- Explain individual customer predictions.
+- Support transparent business communication.
+
+SHAP feature importance indicates predictive contribution, not causal influence.
+
+---
+
+## 12. Customer Propensity Scoring
+
+The selected model generates customer-level subscription probabilities.
+
+### Recorded Prediction Results
+
+The ROI notebook contains the following recorded output:
+
+| Metric | Value |
+|---|---:|
+| Test customers evaluated | 6,179 |
+| Processed model features | 79 |
+| Raw engineered features | 27 |
+| Minimum conversion probability | 0.0108 |
+| Maximum conversion probability | 0.9707 |
+| Average conversion probability | 0.3619 |
+| Decision threshold | 0.6432159573 |
+
+In percentage terms:
+
+| Metric | Value |
+|---|---:|
+| Minimum probability | 1.08% |
+| Maximum probability | 97.07% |
+| Average probability | 36.19% |
+
+### Customer Prioritization
+
+Customers are ranked using their predicted subscription probabilities.
+
+The targeting framework applies a minimum targeting probability of 20%.
+
+Recorded results:
+
+| Metric | Customers |
+|---|---:|
+| Total customers | 6,179 |
+| Eligible customers | 4,980 |
+| Maximum contact capacity | 2,000 |
+| Selected customers | 2,000 |
+
+This allows campaign teams to prioritize a subset of customers instead of contacting the entire population.
+
+---
+
+## 13. Marketing Campaign Economics
+
+The ROI optimization notebook uses explicit financial assumptions.
+
+### Business Assumptions
+
+| Parameter | Variable | Value |
+|---|---|---:|
+| Contact cost per customer | CONTACT_COST | 5.00 |
+| Revenue per conversion | REVENUE_PER_CONVERSION | 100.00 |
+| Total campaign budget | CAMPAIGN_BUDGET | 10,000.00 |
+| Maximum contact capacity | MAX_CONTACT_CAPACITY | 2,000 |
+| Minimum targeting probability | MIN_TARGETING_PROBABILITY | 0.20 |
+
+These values are illustrative business assumptions used by the simulation.
+
+They should be replaced with actual marketing and financial data before real-world deployment.
+
+### Break-Even Conversion Rate
+
+The break-even conversion rate is calculated as:
+
+```python
+break_even_conversion_rate = (
+    CONTACT_COST / REVENUE_PER_CONVERSION
+)
+```
+
+Using the recorded assumptions:
+
+```text
+5 / 100 = 0.05
+```
+
+**Break-even conversion rate = 5.00%**
+
+This means that, under the simplified financial assumptions, the campaign needs a conversion rate above 5% to generate positive expected profit.
+
+### Financial Formulas
+
+**Campaign Cost**
+
+```text
+Campaign Cost = Number of Customers Contacted × Contact Cost
+```
+
+**Expected Conversions**
+
+```text
+Expected Conversions = Sum of Predicted Conversion Probabilities
+```
+
+**Expected Revenue**
+
+```text
+Expected Revenue = Expected Conversions × Revenue per Conversion
+```
+
+**Expected Profit**
+
+```text
+Expected Profit = Expected Revenue - Campaign Cost
+```
+
+**Expected ROI**
+
+```text
+Expected ROI = Expected Profit / Campaign Cost
+```
+
+**Expected ROAS**
+
+```text
+Expected ROAS = Expected Revenue / Campaign Cost
+```
+
+ROI is expressed as a ratio in the notebook. Multiply by 100 to express it as a percentage.
+
+---
+
+## 14. Budget Optimization
+
+The project evaluates six marketing budget scenarios.
+
+### Budget Scenarios
+
+| Scenario | Budget |
+|---|---:|
+| 1 | 2,500 |
+| 2 | 5,000 |
+| 3 | 7,500 |
+| 4 | 10,000 |
+| 5 | 15,000 |
+| 6 | 20,000 |
+
+For every scenario, the framework:
+
+1. Calculates budget-based contact capacity.
+2. Applies the operational contact limit.
+3. Selects eligible customers.
+4. Prioritizes customers by conversion probability.
+5. Estimates expected conversions.
+6. Calculates expected revenue.
+7. Calculates campaign expenditure.
+8. Calculates expected profit.
+9. Calculates expected ROI.
+
+### Recorded Budget Optimization Result
+
+The notebook's recorded output identifies:
+
+| Metric | Result |
+|---|---:|
+| Best simulated budget | 10,000.00 |
+| Expected profit | 112,165.31 |
+| Expected ROI | 11.2165 |
+| Expected ROI percentage | 1,121.65% |
+
+This is the highest-profit scenario identified by the notebook's recorded budget simulation.
+
+It should be interpreted as a model-based scenario result, not a guarantee of actual campaign profitability.
+
+---
+
+## 15. Customer Segmentation
+
+The project uses conversion propensity to prioritize customer outreach.
+
+The objective is to identify customers with different levels of predicted subscription likelihood.
+
+Typical segmentation:
+
+| Segment | Interpretation |
+|---|---|
+| Very High | Strong predicted subscription propensity |
+| High | Relatively high predicted propensity |
+| Medium | Moderate predicted propensity |
+| Low | Lower predicted propensity |
+
+The recorded top-customer output includes customers with predicted probabilities ranging approximately from 96.52% to 97.07%.
+
+These values describe the highest-ranked records in the displayed targeting sample.
+
+---
+
+## 16. Technology Stack
+
+| Technology | Application |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation |
+| NumPy | Numerical computation |
+| Matplotlib | Visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Preprocessing and machine learning |
+| XGBoost | Gradient boosting |
+| LightGBM | Selected model |
+| CatBoost | Candidate modeling framework |
+| SHAP | Model explainability |
+| Joblib | Model serialization |
+| Plotly | Interactive visualization |
+| Streamlit | Dashboard framework |
+| Jupyter Notebook | Analytical development |
+| Git | Version control |
+| GitHub | Project hosting |
+
+---
+
+## 17. Repository Structure
 
 ```text
 Marketing_Campaign_Intelligence-ROI-Optimization/
 │
-├── streamlit.app/
-│   └── app(1).py
+├── .devcontainer/
+│
 ├── data/
-│   ├── raw/
-│   
+│   └── raw/
+│
 ├── models/
-├── notebooks/
-│   └── Marketing_Campaign_intelligence.ipynb
-├── src/
-│   ├── eda.py
-│   ├── hypothesis.py
-│   ├── model_pipeline.py
-│   ├── evaluation.py
-│   └── marketing_optimization.py
+│
 ├── reports/
 │   └── figures/
+│
+├── streamlit.app/
+│
 ├── tests/
+│
+├── 01_EDA.ipynb
+│
+├── 02_Hypothesis_Testing.ipynb
+│
+├── 03_Feature_Engineering.ipynb
+│
+├── 04_Model_Training_Hyperparameter_tuning.ipynb
+│
+├── 05_ROI_Campaign_Economics.ipynb
+│
 ├── requirements.txt
+│
 ├── README.md
+│
 └── LICENSE
 ```
 
-The structure above is a suggested future organization, not a description of files that already exist.
+---
 
-## Getting Started
+## 18. Installation and Setup
 
 ### Prerequisites
 
-- Python 3.10 or later is a practical starting point. Use the version tested by your environment and pin it for reproducibility.
-- Git.
-- Jupyter Notebook or JupyterLab.
-- Access to the `bank.csv` dataset.
+- Python 3.10+
+- Git
+- Jupyter Notebook or JupyterLab
+- Access to the Bank Marketing dataset
 
-### 1. Clone the repository
+### Step 1: Clone Repository
 
 ```bash
 git clone https://github.com/rudrascience/Marketing_Campaign_Intelligence-ROI-Optimization.git
+
 cd Marketing_Campaign_Intelligence-ROI-Optimization
 ```
 
-### 2. Create and activate a virtual environment
-
-**macOS / Linux**
+### Step 2: Create Virtual Environment
 
 ```bash
 python -m venv .venv
+```
+
+Activate on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Activate on macOS/Linux:
+
+```bash
 source .venv/bin/activate
 ```
 
-**Windows PowerShell**
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install dependencies
-
-The notebook installs the following packages:
+### Step 3: Install Dependencies
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn xgboost shap plotly streamlit joblib jupyter
+pip install -r requirements.txt
 ```
 
-For repeatable installations, add a tested `requirements.txt` with pinned versions. The command above installs current compatible versions and does not guarantee identical results across environments.
+If additional notebook dependencies are needed:
 
-### 4. Add the dataset
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn xgboost lightgbm catboost shap plotly streamlit joblib jupyter
+```
 
-Place `bank.csv` in the working directory used by the notebook, or change the loading statement to point to its actual location:
+### Step 4: Configure Dataset
+
+Place the dataset in the location expected by the notebooks.
+
+The documented loading statement is:
 
 ```python
 data = pd.read_csv("bank.csv")
 ```
 
-Do not commit private customer data or any dataset whose license does not permit redistribution.
+Update the file path if the dataset is stored elsewhere.
 
-### 5. Launch Jupyter
+### Step 5: Launch Jupyter Notebook
 
 ```bash
 jupyter notebook
 ```
 
-Open `Marketing_Campaign_intelligence.ipynb` and run the cells in order.
+### Step 6: Execute Notebooks in Sequence
 
-## Running the Notebook
+Execute the notebooks in the following order:
 
-The notebook is designed as an exploratory and modeling workflow. Recommended execution sequence:
+```text
+01_EDA.ipynb
+02_Hypothesis_Testing.ipynb
+03_Feature_Engineering.ipynb
+04_Model_Training_Hyperparameter_tuning.ipynb
+05_ROI_Campaign_Economics.ipynb
+```
 
-1. Install/import dependencies.
-2. Load `bank.csv`.
-3. Inspect schema, dimensions, data types, and data quality.
-4. Clean the working dataset.
-5. Run the EDA sections.
-6. Build preprocessing and model pipelines.
-7. Train and compare candidate classifiers.
-8. Review classification and probability metrics.
-9. Generate propensity scores and explainability outputs where implemented.
-10. Review campaign targeting and ROI scenario assumptions.
-
-If a notebook cell refers to a hosted environment path such as `/content/bank.csv`, update it for your local environment.
-
-## Expected Outputs
-
-Depending on the notebook cells executed and the dataset version, the analysis is intended to produce:
-
-- Data-quality summaries.
-- Target-distribution and customer-segment visualizations.
-- Model comparison metrics.
-- Classification reports and confusion matrices.
-- ROC and precision-recall analysis.
-- Probability calibration diagnostics.
-- Customer conversion propensity scores.
-- SHAP-based model explanations.
-- Campaign targeting and budget/ROI scenario outputs.
-
-Exact metric values are intentionally not stated here because they depend on the dataset version, split strategy, preprocessing, model configuration, and execution environment. Report metrics from a fresh, reproducible run rather than copying unverified values into project documentation.
-
-## Important Modeling Considerations
-
-### 1. Prevent target leakage
-
-The `duration` feature describes the length of the last contact. It is only available after the contact occurs. Exclude it from any pre-contact scoring model.
-
-Also review every feature for whether it would genuinely be available at the moment the business intends to make a prediction.
-
-### 2. Respect time
-
-Marketing data is often time-dependent. Prefer a chronological holdout that simulates deployment on future campaigns. Random splitting may produce optimistic estimates when observations are temporally related.
-
-### 3. Account for class imbalance
-
-Conversion is often the minority class. Accuracy alone can be misleading. Review PR-AUC, precision, recall, F1, calibration, and the confusion matrix.
-
-### 4. Validate probability quality
-
-ROI simulations use predicted probabilities. A model with strong ranking performance can still produce poorly calibrated probabilities. Evaluate calibration and consider calibration methods using validation data only.
-
-### 5. Separate propensity from uplift
-
-A customer likely to subscribe may do so even without marketing contact. Propensity modeling estimates likelihood; uplift modeling estimates the incremental impact of treatment. Use controlled experiments to measure campaign incrementality.
-
-### 6. Monitor model drift
-
-Customer behavior, channel effectiveness, and campaign strategy can change. Monitor feature distributions, conversion rates, calibration, and model performance after deployment. Define retraining and rollback criteria.
-
-### 7. Handle customer data responsibly
-
-Use only data that the organization is authorized to process. Apply access controls, data minimization, retention policies, and applicable privacy and marketing regulations. Do not expose raw customer-level records in public dashboards or reports.
-
-## Limitations and Future Improvements
-
-The following improvements would strengthen the project from an analytical notebook into a production-ready decision-support solution:
-
-- **Reproducible data acquisition:** document the exact dataset URL, version, license, schema, and row count.
-- **Dependency management:** add a pinned `requirements.txt` or `pyproject.toml`.
-- **Modular code:** move reusable loading, preprocessing, training, and evaluation logic from the notebook into `src/`.
-- **Leakage-safe feature policy:** explicitly define the prediction timestamp and exclude post-contact fields such as `duration` for pre-contact scoring.
-- **Robust validation:** use a time-based holdout and, where appropriate, rolling or walk-forward validation.
-- **Threshold and capacity optimization:** choose operating points using contact capacity and business costs.
-- **Calibration:** assess and improve probability calibration before using scores in financial simulations.
-- **Causal measurement:** use randomized experiments or uplift methods to estimate incremental campaign impact.
-- **Model governance:** record model versions, training data windows, parameters, metrics, and approval decisions.
-- **Dashboard implementation:** add the actual Streamlit application code, documented inputs, and run instructions if an interactive dashboard is part of the deliverable.
-- **Automated tests:** test schema validation, preprocessing, scoring, and ROI calculations.
-- **Deployment and monitoring:** add model persistence, input validation, logging, drift monitoring, and retraining procedures.
-
-## License
-
-This project includes an MIT license file. See [`LICENSE`](LICENSE) for the applicable terms.
+The fifth notebook depends on trained model artifacts and processed customer datasets generated or saved by the preceding modeling workflow.
 
 ---
 
-## Acknowledgements
+## 19. Expected Outputs
 
-- The Bank Marketing dataset and its maintainers.
-- The open-source Python data science ecosystem, including pandas, NumPy, scikit-learn, XGBoost, SHAP, and the visualization libraries used by the project.
+The project is designed to generate:
 
-## Author
+### Analytical Outputs
+
+- Dataset quality summaries.
+- Customer demographic analysis.
+- Campaign conversion visualizations.
+- Statistical hypothesis results.
+- Feature engineering outputs.
+
+### Machine Learning Outputs
+
+- Model comparison.
+- Hyperparameter optimization results.
+- Classification metrics.
+- Confusion matrices.
+- Probability predictions.
+- Model explainability outputs.
+
+### Business Outputs
+
+- Customer propensity scores.
+- Customer prioritization tables.
+- Expected conversion estimates.
+- Marketing budget scenarios.
+- Expected revenue.
+- Expected profit.
+- Expected ROI.
+- Campaign economics summaries.
+
+### Model Artifacts
+
+- Serialized trained classifier.
+- Experiment metadata.
+- Decision threshold configuration.
+
+---
+
+## 20. Business Impact and Recommendations
+
+Based on the implemented analytical framework, the following recommendations can guide campaign planning.
+
+### 1. Prioritize High-Propensity Customers
+
+Use predicted conversion probabilities to rank customers and allocate outreach capacity efficiently.
+
+### 2. Optimize Contact Frequency
+
+Evaluate repeated contact behavior and identify opportunities to reduce inefficient customer interactions.
+
+### 3. Allocate Budgets Strategically
+
+Compare expected financial outcomes across multiple budget scenarios before committing campaign expenditure.
+
+### 4. Monitor Conversion Probability Calibration
+
+Ensure that predicted probabilities remain reliable when used for financial simulations.
+
+### 5. Introduce Controlled Experiments
+
+Use randomized control groups to determine whether marketing contact generates incremental conversions.
+
+### 6. Improve Customer Targeting with Uplift Modeling
+
+Extend the current propensity model with uplift modeling to identify customers whose subscription behavior is actually influenced by marketing contact.
+
+---
+
+## 21. Limitations and Future Improvements
+
+Although the project demonstrates an end-to-end analytical framework, several improvements would strengthen its real-world applicability.
+
+| Area | Proposed Improvement |
+|---|---|
+| Data Quality | Introduce automated schema validation |
+| Feature Engineering | Establish strict prediction-time feature availability |
+| Model Validation | Strengthen chronological validation |
+| Model Optimization | Document complete hyperparameter search |
+| Calibration | Compare isotonic and sigmoid calibration |
+| Explainability | Expand customer-level SHAP analysis |
+| Marketing Optimization | Incorporate actual campaign costs and margins |
+| Causal Analysis | Introduce randomized experiments |
+| Advanced Modeling | Implement uplift modeling |
+| MLOps | Introduce model tracking and versioning |
+| Monitoring | Monitor data drift and prediction quality |
+| Deployment | Develop a complete prediction interface |
+| Testing | Add automated unit and integration tests |
+
+### Important Business Limitation
+
+A propensity model estimates the likelihood that a customer will subscribe.
+
+It does not establish that contacting the customer caused the subscription.
+
+Therefore, the project's ROI calculations are scenario-based estimates rather than causal estimates of incremental marketing return.
+
+---
+
+## 22. Key Project Highlights
+
+| Category | Achievement |
+|---|---|
+| Analytical Workflow | Five sequential Jupyter notebooks |
+| Selected Model | Tuned LightGBM |
+| Test Population | 6,179 customers |
+| Processed Features | 79 |
+| Average Predicted Probability | 36.19% |
+| Eligible Customers | 4,980 |
+| Contact Capacity | 2,000 |
+| Campaign Budget | 10,000 |
+| Contact Cost | 5 per customer |
+| Revenue per Conversion | 100 |
+| Break-Even Conversion Rate | 5% |
+| Budget Scenarios | 6 |
+| Best Simulated Budget | 10,000 |
+| Recorded Expected Profit | 112,165.31 |
+| Recorded Expected ROI | 11.2165 |
+
+---
+
+## 23. Author
 
 **Rudrajit Das**
 
-Project repository:  
+GitHub Repository:
+
 https://github.com/rudrascience/Marketing_Campaign_Intelligence-ROI-Optimization
+
+---
+
+## 24. License
+
+This project is licensed under the MIT License.
+
+See the `LICENSE` file for additional information.
+
+---
+
+## 25. Acknowledgements
+
+- UCI Machine Learning Repository — Bank Marketing dataset.
+- Python open-source data science ecosystem.
+- Scikit-learn documentation.
+- LightGBM documentation.
+- SHAP documentation.
+- Jupyter Project.
+
+---
+
+**Marketing Campaign Intelligence & ROI Optimization**
+
+*Turning customer data into predictive intelligence and financially informed marketing decisions.*
