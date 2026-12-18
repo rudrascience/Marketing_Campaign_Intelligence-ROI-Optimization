@@ -8,7 +8,7 @@
 ![Status](https://img.shields.io/badge/Project-Research%20%26%20Development-yellow)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-![Dataset Link](https://img.shields.io/badge/DatasetLink-purple)[(https://archive.ics.uci.edu/dataset/222/bank+marketing)]
+[![Dataset](https://img.shields.io/badge/Dataset-Link-purple)](https://archive.ics.uci.edu/dataset/222/bank+marketing)
 
 ## 1. Project Overview
 
