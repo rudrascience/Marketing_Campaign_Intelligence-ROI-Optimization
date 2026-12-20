@@ -845,9 +845,8 @@ https://github.com/rudrascience/Marketing_Campaign_Intelligence-ROI-Optimization
 
 ## 24. License
 
-This project is licensed under the MIT License.
+This project is licensed under the `MIT License`.
 
-See the `LICENSE` file for additional information.
 
 ---
 
