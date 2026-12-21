@@ -539,9 +539,7 @@ The notebook's recorded output identifies:
 | Expected ROI | 11.2165 |
 | Expected ROI percentage | 1,121.65% |
 
-This is the highest-profit scenario identified by the notebook's recorded budget simulation.
-
-It should be interpreted as a model-based scenario result, not a guarantee of actual campaign profitability.
+This is the highest-profit result of the model-based scenario.
 
 ---
 
