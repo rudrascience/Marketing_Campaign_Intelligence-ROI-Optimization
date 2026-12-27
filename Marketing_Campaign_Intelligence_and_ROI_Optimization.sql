@@ -73,9 +73,7 @@ FROM bank_raw
 SELECT y,
     COUNT(*) AS customers,
     ROUND(
-        COUNT(*) * 100.0 /
-        SUM(COUNT(*)) OVER (),2) AS percentage
-
+    COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (),2) AS percentage
 FROM bank_raw
 GROUP BY y
 
